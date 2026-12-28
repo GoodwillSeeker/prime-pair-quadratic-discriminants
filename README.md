@@ -1,3 +1,6 @@
 # prime-pair-quadratic-discriminants
 
 A problem in Galois-Kummer theory I was interested in if someone could help. Maybe its already a problem (perhaps even solved) in literature that I might unaware of and websearch by LLMs couldn't spot it. So I'm happy to learn. 
+
+## Meandering Further?
+But more so if we can construct some or any other irreducible polynomial (as single or as family for ease initially than all at one go) (though exclude all cases whererein its trivial root-counting problem; but trivial structures might be mappable to non-trivial cases too) over rationals and maybe instead of "linear tower" imagery get "branching mesh of lattices of field extensions" emerging out of single node (rationals). Then we ask about cardinality of solution space of those polynomial equations, it might become far more interesting to study these structures. 
