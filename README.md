@@ -10,6 +10,6 @@ Because if we can construct some or any other irreducible polynomial *(as single
 
 ## Surprising Development by Astra
 
-I uploaded Astra's work where it examined the prime-pair discriminant Δ(p, q) = p²q² − 400p − 4q further.
+I uploaded Astra's work (not independently verified yet) where it examined the prime-pair discriminant Δ(p, q) = p²q² − 400p − 4q further.
 
-There was an unexpected conditional surprising twist for field ℚ(√37) case. Namely that there might be infinite prime pairs solutions by fixing q=3 and generating an infinite integral Pell orbit (aₙ, 23) from the seed Δ(1, 23) = 37. 
+There was an unexpected conditional surprising twist for field ℚ(√37) case. Namely that there might be infinite prime pairs solutions by fixing q=33 and generating an infinite integral Pell orbit (aₙ, 23) from the seed Δ(1, 23) = 37. 
