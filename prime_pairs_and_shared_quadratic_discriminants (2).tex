@@ -1,0 +1,149 @@
+% Style: AMSart--Latin Modern Research Note
+% Adapted from the visual conventions of "Prime Pairs Problem.tex".
+% The explicit \noindent directives are retained; paragraph indentation is disabled.
+\documentclass[10pt,a4paper]{amsart}
+\usepackage[a4paper,margin=2.35cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb}
+\usepackage[english]{babel}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=2pt,topsep=4pt,parsep=0pt}
+\renewcommand{\arraystretch}{1.18}
+\hypersetup{colorlinks=true,urlcolor=blue!45!black,linkcolor=black,citecolor=black}
+\urlstyle{same}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=black!3,colframe=black!35,boxrule=0.45pt,arc=1mm,left=7pt,right=7pt,top=5pt,bottom=5pt]
+\small\textbf{GitHub repository:}\quad
+\href{https://github.com/GoodwillSeeker/prime-pair-quadratic-discriminants}{https://github.com/GoodwillSeeker/prime-pair-quadratic-discriminants}
+\end{tcolorbox}
+
+% =====================================================================
+% PAGE 1: MESSAGE, SETUP, AND CORE QUESTION
+% =====================================================================
+
+\noindent
+Hello to everyone reading this.
+
+\noindent
+I posed this problem, and I would be grateful if you could help me understand and resolve it. I did not expect it to become so intriguing when I began investigating it with LLMs. If you reply, I would be very grateful if you could tag me (\texttt{@GoodwillSeeker}).
+
+\noindent
+Also, please point out any misunderstandings on my part, or any relevant work in the literature that a web search may not have located.
+
+\noindent
+Thank you.
+
+\vspace{16pt}
+\hrule
+\vspace{24pt}
+
+\begin{center}
+{\Large\bfseries Prime Pairs and Shared Quadratic Discriminants}
+\end{center}
+
+\vspace{12pt}
+
+\noindent\textbf{Setup.} Let $(p, q)$ be an ordered pair of prime numbers, and consider the monic quadratic polynomial
+\[
+f_{p,q}(x) = x^2 + pqx + (100p + q),
+\]
+whose discriminant is
+\[
+\Delta_{p,q} = p^2 q^2 - 400p - 4q.
+\]
+Choose finitely many prime pairs $(p_1, q_1), \ldots, (p_k, q_k)$, let $\alpha_i$ denote a root of $f_{p_i, q_i}$ with $\Delta_i = \Delta_{p_i, q_i}$, and form the finite multiquadratic extension and associated ring order
+\[
+K_k = \mathbb{Q}(\sqrt{\Delta_1}, \ldots, \sqrt{\Delta_k}), \qquad \mathcal{O}_k = \mathbb{Z}[\alpha_1, \ldots, \alpha_k].
+\]
+More generally, for any finite number field $K / \mathbb{Q}$, define the prime-pair solution set
+\[
+\mathcal{S}(K) = \{ (p, q) \text{ prime} : \sqrt{\Delta_{p,q}} \in K \}.
+\]
+Because each $f_{p,q}$ is quadratic, $\mathcal{S}(K)$ depends only on the maximal multiquadratic subfield of $K$.
+
+\vspace{10pt}
+\noindent\textbf{Core Question.} As one moves up and down a tower of finite extensions $\mathbb{Q} = K_0 \subseteq K_1 \subseteq \cdots \subseteq K_k$ (or varies the finite number field $K$), how does the cardinality $|\mathcal{S}(K)|$ behave?
+\begin{enumerate}
+    \item \textbf{Finiteness vs.\ infinitude:} For a fixed finite extension $K_k$, can $\mathcal{S}(K_k)$ be infinite, or is finiteness provable for all finite $k$?
+    \item \textbf{Intermediate behavior:} Which cardinalities $|\mathcal{S}(K)|$ occur across finite number fields $K$? In particular, beyond the empty cases ($|\mathcal{S}(K)| = 0$) and the fields with no real quadratic subfield (where finiteness is elementary), does adjoining a real quadratic subfield $\mathbb{Q}(\sqrt{D})$ ($D > 1$) force an immediate jump to infinitely many prime pairs whenever $p^2 q^2 - 400p - 4q = D y^2$ is nonempty and unobstructed on prime pairs, or can finite positive counts occur in between?
+    \item \textbf{Order variant:} Does strengthening the membership condition from $\sqrt{\Delta_{p,q}} \in K_k$ to $\alpha_{p,q} \in \mathbb{Z}[\alpha_1, \ldots, \alpha_k]$ alter the finiteness behavior?
+\end{enumerate}
+
+\vspace{24pt}
+\noindent\textit{Verification note:} I have reviewed the problem statement and introductory description above. The mathematical analysis and the provisional summary later in this note are LLM-assisted and have not been independently verified by me.
+
+\newpage
+
+% =====================================================================
+% PAGE 2: BRIEF ELEMENTARY BASELINE
+% =====================================================================
+
+\begin{center}
+{\large\bfseries Preliminary Analysis}
+\end{center}
+
+\vspace{6pt}
+
+\noindent\textit{Disclaimer:} The analysis below was generated with an LLM and has not been verified by the author.
+
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+\section{Reduction to Square Classes}
+\noindent
+The square classes represented in $K_k = \mathbb{Q}(\sqrt{\Delta_1}, \ldots, \sqrt{\Delta_k})$ form a finite set $\mathcal{D}_k$ of square-free integers (with $1 \in \mathcal{D}_k$). Since $\Delta_{p,q} \neq 0$ for all primes $p, q$ (as $p^2 q^2 = 400p + 4q$ implies $p \mid 4q$, leaving $p = 2 \Rightarrow q(q-1) = 200$ or $p = q \Rightarrow p^3 = 404$, both impossible), the condition $\sqrt{\Delta_{p,q}} \in K_k$ is equivalent to the finite union of equations
+\[
+S_D:\quad p^2 q^2 - 400p - 4q = D y^2 \qquad (D \in \mathcal{D}_k,\; y \in \mathbb{Z}_{> 0}).
+\]
+
+\section{The Elementary Regime (\texorpdfstring{$D \le 1$}{D <= 1})}
+\noindent
+Every square class with $D \le 1$ has only finitely many solutions, even over all integers $p, q \ge 2$:
+\begin{itemize}
+    \item \textbf{$D < 0$:} $\Delta_{p,q} < 0$ forces $p^2 q^2 < 400p + 4q$, so $pq < \frac{400}{q} + \frac{4}{p} \le 202$, leaving a small finite box.
+    \item \textbf{$D = 1$:} Writing $f_{p,q}(x) = (x+a)(x+b)$ with $1 \le a \le b$ gives $a \le \frac{200}{q} + \frac{2}{p} \le 101$ and $(ap - 1)(aq - 100) = a^3 + 100$, which has finitely many solutions.
+    \item \textbf{Empty base case $\mathcal{S}(\mathbb{Q}) = \emptyset$:} For odd primes $p, q$, $\Delta_{p,q} \equiv 1 - 0 - 4 \equiv 5 \pmod 8$ (never a square). For $q = 2$ and odd $p$, $\Delta_{p,2} = 4(p^2 - 100p - 2)$ with $p^2 - 100p - 2 \equiv 3 \pmod 4$. For $p = q = 2$, $\Delta_{2,2} = -792 < 0$. For $p = 2$ and odd $q$, $(2q - 1)^2 - y^2 = 801 = 3^2 \cdot 89$ yields only $q \in \{25, 68, 201\}$, none prime.
+\end{itemize}
+Hence $|\mathcal{S}(K_k)|$ is unconditionally finite whenever $K_k$ has no real quadratic subfield.
+
+\section{The Real Quadratic Regime (\texorpdfstring{$D > 1$}{D > 1})}
+\begin{itemize}
+    \item \textbf{Infinitely many integer points:} Fixing $p = p_0$ and completing the square in $q$ yields the generalized Pell equation
+    \[
+    (p_0^2 q - 2)^2 - D(p_0 y)^2 = 400 p_0^3 + 4.
+    \]
+    Starting from any integer solution $(p_0, q_0, y_0)$ and multiplying $U_0 + V_0\sqrt{D}$ by powers of a norm-$1$ unit $\eta = \varepsilon^m \equiv 1 \pmod{p_0^2}$ generates infinitely many integer pairs $(p_0, q_n)$ on $S_D$. For example, $(p_1, q_1) = (2, 17)$ gives $\Delta_{2,17} = 12^2 \cdot 2$ and $(2q - 1)^2 - 2y^2 = 801$; applying $(3 + 2\sqrt{2})^2$ produces the prime $q = 137$ with $\Delta_{2,137} = 192^2 \cdot 2 = 16^2 \Delta_{2,17}$.
+    \item \textbf{Modulo $8$ filter on odd primes:} Since odd primes $p, q$ satisfy $\Delta_{p,q} \equiv 5 \pmod 8$, any odd prime pair on $S_D$ forces $D \equiv 5 \pmod 8$. For every $D \not\equiv 5 \pmod 8$ (including $D = 2$), all prime-pair solutions must lie on $p = 2$ or $q = 2$.
+    \item \textbf{Finite positive count with a real quadratic subfield:} Take $K = \mathbb{Q}(\sqrt{7}, \sqrt{-194})$. Here $(2, 3)$ gives $\Delta_{2,3} = -776 = (-194)\cdot 2^2$, so $|\mathcal{S}(K)| \ge 1$. For $D = 7$, $S_7(\mathbb{Z})$ is infinite (starting from $(x, z, y) = (0, -7, 2)$), yet $S_7$ has \emph{no} prime pairs: odd $(p, q)$ fail mod $8$, while $p = 2$ and $q = 2$ both reduce to squares being congruent to $3 \pmod 7$, which is impossible.
+    \item \textbf{Order variant:} For $k = 1$ with $\Delta_1 = D y_1^2 > 0$, $\alpha_{p,q} \in \mathbb{Z}[\alpha_1]$ reduces to $y_1 \mid y$, which is preserved along the Pell orbit by choosing $\eta = \varepsilon^M \equiv 1 \pmod{p_1^2 y_1}$ (and already satisfied by $(2, 137)$ above).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth}}
+\toprule
+\textbf{Regime of $K_k$} & \textbf{Integer pairs $(p,q)$} & \textbf{Prime pairs $(p,q)$} \\
+\midrule
+No real quadratic subfield ($D \le 1$) & Provably finite (elementary bounds) & Provably finite (unconditional) \\
+Contains $\mathbb{Q}(\sqrt{D})$ ($D > 1$) & Provably infinite (Pell orbits) & Open in general (Pell-prime obstruction); can be finite if locally obstructed on primes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
