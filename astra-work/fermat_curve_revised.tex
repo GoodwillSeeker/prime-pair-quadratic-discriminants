@@ -1,0 +1,764 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[a4paper,top=27mm,bottom=26mm,left=26mm,right=26mm,headsep=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={New points on Fermat curves over composita},
+pdfsubject={Biquadratic fields, diagonal quartics and prescribed fields of definition}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\qb}{\overline{\Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\sfk}{\operatorname{sf}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\New}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\begin{document}
+\title[New points on Fermat curves over composita]{New points on Fermat curves over composita\\[5pt]
+\normalsize Biquadratic fields, diagonal quartics\\ and prescribed fields of definition}
+\date{}
+\begin{abstract}
+A point on a curve may require two number fields together even when its smallest field of definition is a proper subfield of their compositum. We distinguish this phenomenon from points generating the entire compositum. For the Fermat quartic, primitive Pythagorean triples of hypotenuse at most $B$ give
+$B/(2\pi)+O_\eps(B^{2/3+\eps})$ distinct real biquadratic fields. Each has at least eight nontrivial points and none over any proper subfield. We extend the count to diagonal quartics. A second construction yields infinitely many real biquadratic fields supporting nontrivial quartic points but no point from a rational triangle. We also compare the cubic and quintic cases. In a converse construction, given a finite Galois extension and a nontrivial Galois subfield, we construct superelliptic curves having points over exactly the intermediate fields containing that subfield.
+\end{abstract}
+\maketitle
+\noindent\textbf{Disclaimer:} This content was generated entirely using GPT-6.3 Astra and has not yet undergone independent verification.
+\medskip
+
+\section{Introduction}
+
+The identity $3^2+4^2=5^2$ gives the point
+\[
+ [\sqrt3:2:\sqrt5]\quad\text{on}\quad F_4:\ X^4+Y^4=Z^4.
+\]
+It is defined over $\Q(\sqrt3,\sqrt5)$. Neither $\Q(\sqrt3)$ nor $\Q(\sqrt5)$ has any point on $F_4$ with all three coordinates nonzero. Even their third quadratic companion $\Q(\sqrt{15})$ has none. The example is due to Pedro Jos\'e Cazorla Garcia, as recorded by Khawaja and Jarvis \cite[\S6.3]{KJ}. What happens as the triangle varies? In particular, how many different fields occur, and how often can two triangles give the same one?
+
+The companion paper \cite{Comp} counts parameters giving specified root fields. Here we count geometric points and their fields of definition. The intersection law changes. Two fields may each contain a root of a polynomial without sharing a root. A specified projective point defined over both fields always descends to their intersection. There is still a nontrivial problem at the compositum.
+
+\subsection{Main results}
+Section~\ref{sec:fields} gives criteria for arbitrary branches, including a construction for every Fermat exponent. Section~\ref{sec:degrees} compares three cases. On the cubic there can be infinitely many new points at a single join. On the quartic a new point can generate a real biquadratic field. On the quintic the only possible nontrivial points over a biquadratic field come from one specific imaginary quadratic field.
+
+The quantitative result is Theorem~\ref{th:count}. For the quartic it counts the distinct fields from the triangle construction, with each field counted once. The proof bounds large square factors in a family of binary forms, then shows that two lifts with bounded square factors can coincide in only a controlled number of ways. The estimate persists when the fields are required to be linearly disjoint from a fixed number field. It also applies to diagonal twists $X^4+dY^4=Z^4$ with an explicit dependence of the main term on $d$.
+
+Section~\ref{sec:second} shows that the triangle construction misses an entire family. Taking sums and differences of coordinates gives another conic, and congruences separate the fields of the two constructions. Theorem~\ref{th:second} counts this second family.
+
+Section~\ref{sec:inverse} reverses the direction. Fix the field diagram and vary the curve. A local obstruction for each relevant Galois element prevents points over all unwanted nodes. The resulting curves can have arbitrarily many points over the prescribed field as their genera grow. Example~\ref{ex:explicit} gives a genus-three comparison.
+
+\subsection{Background and scope}
+Liu and Lorenzini \cite{LL} study points defined over a given extension that descend to no proper intermediate field. Their existence results include hyperelliptic curves in a broad range of genera. Here we also ask for the complete absence of points over specified subfields. For the fixed quartic, Aigner's theorem \cite{Ai,At} on quadratic fields and the work of Khawaja and Jarvis \cite{KJ} supply essential exclusions. Gonz\'alez-Jim\'enez \cite{GJ} studies quadratic points relative to more general base fields. For the quintic we use Kraus \cite{Kr}. Counting distinct specialization fields is a separate problem, studied for instance by Bilu and Luca \cite{BL} for integral parameters. Our parameters are rational slopes ordered by a quadratic height. We give proofs for the counting and field-prescription results below without asserting priority. The quartic counts cover specified sets of points, leaving the classification of all biquadratic points outside its scope.
+
+\section{Points and their smallest fields}\label{sec:fields}
+
+Fix an algebraic closure $\qb\subset\mathbb C$. All number fields are embedded in it. For $n\ge 2$ let $F_n$ be the smooth projective curve $X^n+Y^n=Z^n$ over $\Q$, and put $U_n=F_n\setminus\{XYZ=0\}$. This deletion is important. For example, $[1:0:1]$ is present over every field. The smoothness follows from the three partial derivatives, and the plane genus formula gives $g(F_n)=(n-1)(n-2)/2$. For $n\ge4$ the theorem of Faltings \cite{Fa} makes $F_n(M)$ finite at every number field $M$.
+
+\begin{definition}
+Let $C$ be a projective curve over $\Q$ or a $\Q$-open subset of one. For a point $P=[x_0:\cdots:x_r]$ in a fixed projective embedding defined over $\Q$, choose $x_j\ne0$ and let
+\[
+ E_P=\Q(P)=\Q(x_i/x_j:0\le i\le r).
+\]
+For number fields $K,L$ put $M=KL$, $I=K\cap L$ and
+\[
+ \New_C(K,L)=C(M)\setminus\bigl(C(K)\cup C(L)\bigr).
+\]
+We say a point of this difference is new relative to the two branches. A point of $C(M)$ is new over every proper subfield of $M$ if $E_P=M$.
+\end{definition}
+
+The definition of $E_P$ is independent of the chosen nonzero coordinate by division of ratios. It is the smallest field over which the point is defined, hence also independent of the embedding. For $U_n$ write $x=X/Z$ and $y=Y/Z$. Then $E_P=\Q(x,y)$.
+
+\begin{proposition}[Two equivalent tests]\label{prop:test}
+A geometric point $P$ belongs to $\New_C(K,L)$ precisely when
+\begin{equation}\label{eq:fields}
+ E_P\subseteq M,\qquad E_P\not\subseteq K,\qquad E_P\not\subseteq L.
+\end{equation}
+Equivalently, take a finite Galois extension $\Omega/\Q$ containing $M$ and $E_P$, put $H_A=\Gal(\Omega/A)$ for each intermediate field $A$, and let $G_P$ be the stabilizer of $P$ in $\Gal(\Omega/\Q)$. Then
+\[
+ H_K\cap H_L\subseteq G_P,\qquad H_K\not\subseteq G_P,\qquad H_L\not\subseteq G_P.
+\]
+In particular $C(I)=C(K)\cap C(L)$. If $C(M)$ is finite, then
+\begin{equation}\label{eq:delta}
+ \#\New_C(K,L)=\#C(M)-\#C(K)-\#C(L)+\#C(I).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Normalize a coordinate to one. The point belongs to $C(A)$ exactly when all normalized coordinates belong to $A$. This proves \eqref{eq:fields} and the assertion about the intersection. The stabilizer fixes the normalized coordinates individually, so $G_P=H_{E_P}$. Now $H_M=H_K\cap H_L$ and Galois correspondence reverses inclusions. The count follows by inclusion--exclusion.
+\end{proof}
+
+Define $w_C(E)=\#\{P\in C(E):E_P=E\}$ when this count is finite. If $C(M)$ is finite, then
+\[
+ \#C(M)=\sum_{E\subseteq M} w_C(E),\qquad
+ \#\New_C(K,L)=\sum_{\substack{E\subseteq M\\ E\not\subseteq K,\ E\not\subseteq L}}w_C(E).
+\]
+The sums are over embedded subfields containing $\Q$. There are finitely many by passing to a normal closure. Equivalently, one can sum over closed points of $C/\Q$ and count embeddings of their residue fields into $M$, since distinct embeddings of a field generated by the point coordinates give distinct geometric points.
+
+\begin{corollary}\label{cor:bi}
+For distinct quadratic fields $K=\Q(\sqrt a)$ and $L=\Q(\sqrt b)$, let $T=\Q(\sqrt{ab})$. New points in $M=KL$ consist exactly of those with $E_P=T$ and those with $E_P=M$. Moreover $C(K)=C(L)=\varnothing$ and $C(M)\ne\varnothing$ hold together precisely when no point has smallest field $\Q,K,L$ and some point has smallest field $T$ or $M$.
+\end{corollary}
+\begin{proof}
+The two independent changes of sign give a group of order four with three subgroups of index two. Their fixed fields are $K,L,T$. Apply Proposition~\ref{prop:test}.
+\end{proof}
+
+\subsection{Testing a Fermat fibre}
+For a field $A$ let $\mu_n(A)$ denote its group of $n$th roots of unity and $A^{\times n}$ the subgroup of $n$th powers in $A^\times$. For $t\in\qb\setminus\{0,1\}$ define
+\[
+ b_A(t)=
+ \begin{cases}
+ |\mu_n(A)|^2 & t,1-t\in A^{\times n},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Over the value $t=x^n$ the number of new points is exactly
+\begin{equation}\label{eq:fibre}
+ b_M(t)-b_K(t)-b_L(t)+b_I(t).
+\end{equation}
+Indeed, if both roots exist, their choices can be multiplied independently by $\mu_n(A)$. Apply \eqref{eq:delta} to this finite fibre, or directly intersect its point sets. Existence of a positive value in \eqref{eq:fibre} for some $t\in M\setminus\{0,1\}$ is necessary and sufficient. This is a finite test for each given $t$, and gives no general bound on the search for $t$.
+
+\begin{theorem}[A construction for every exponent]\label{th:all}
+For every $n\ge2$ there are infinitely many distinct fields $M=KL$ with $[K:\Q]=[L:\Q]=n$, $[M:\Q]=n^2$, and a point of $U_n(M)$ generating $M$.
+\end{theorem}
+\begin{proof}
+Choose distinct primes $p,q$ not dividing $n$. Take the positive real roots
+\[
+ x=\left(\frac{p}{p+q}\right)^{1/n},\qquad
+ y=\left(\frac{q}{p+q}\right)^{1/n},\qquad K=\Q(x),\quad L=\Q(y).
+\]
+The two binomials are Eisenstein at $p$ and $q$, respectively, over the corresponding local rings. At $q$ the first binomial has unit discriminant since $q\nmid np(p+q)$. Its reduction is separable, so $q$ is unramified in $K$ by the discriminant criterion. At any prime of $K$ above $q$, the second radicand therefore still has valuation one. Eisenstein gives $[K(y):K]=n$. The equation holds by construction and the two affine coordinates generate $M$. Keeping $q$ fixed and choosing $p$ unramified in every previously constructed field gives distinct fields, since $p$ is totally ramified in $K$ and hence ramifies in $M$.
+\end{proof}
+
+This construction proves that the displayed point needs both branches. The assertion that the branches contain no other nontrivial point requires additional arithmetic.
+
+\section{Three consecutive Fermat exponents}\label{sec:degrees}
+
+\subsection{The cubic and infinite differences}
+In degree three, subtraction of infinite cardinalities would discard the relevant information. The elliptic curve group gives a substitute.
+
+\begin{proposition}\label{prop:cubic}
+Let $E$ be the elliptic curve $v^2=u^3-432$ with identity at infinity. For $M=KL$, the set $\New_{U_3}(K,L)$ is infinite if and only if $E(M)$ is infinite and both $E(K)$ and $E(L)$ are proper subgroups of $E(M)$. In particular this occurs for $K=\Q(\sqrt3)$ and $L=\Q(\sqrt{-5})$.
+\end{proposition}
+\begin{proof}
+On $x^3+y^3=1$ put $s=x+y$. Then $s\ne0$ and $3s(x-y)^2=4-s^3$. The change
+\[
+ u=12/s,\quad v=36(x-y)/s,\qquad
+ x=\frac{36+v}{6u},\quad y=\frac{36-v}{6u}
+\]
+gives the claimed equation and inverse away from finitely many points. Both maps are over $\Q$, preserving the smallest fields on these open sets.
+
+Let $G$ be an infinite abelian group with two proper subgroups $A,B$. If $A\cap B$ is infinite, take a point outside $A\cup B$ and translate it by $A\cap B$. Such a point exists since in the incomparable case the sum of an element of $A\setminus B$ and one of $B\setminus A$ lies outside both, and the nested case is immediate. If $A\cap B$ is finite and $A$ is infinite, a coset of $A$ different from $A$ meets $B$ in at most $|A\cap B|$ points. Interchange $A,B$ if needed. If both are finite the conclusion is immediate. Thus $G\setminus(A\cup B)$ is infinite, proving the equivalence including its evident converse.
+
+For the example put $D=-15$. On the twist $v'^2=u'^3-432D^3$ consider $P=(180,2700)$. Substitution verifies the point. The tangent at $P$ has slope $18$, giving $2P=(-36,1188)$. The tangent there has slope $18/11$, so the abscissa of $4P$ is $72+(18/11)^2$, a noninteger. By Nagell--Lutz \cite{ST}, rational torsion points of this integral short Weierstrass equation have integral coordinates. Thus $P$ has infinite order. Under
+\[
+ (u',v')\longmapsto (u'/D,v'/(D\sqrt D))
+\]
+its image on $E$ has ordinate a nonzero rational multiple of $\sqrt D$. This point belongs to the third quadratic field and neither branch. All its nonzero multiples have nonzero ordinate, since a point of ordinate zero has order two. Conjugation negates each multiple, so every such multiple still generates the third field. The finite exclusions in the change of coordinates leave infinitely many points.
+\end{proof}
+
+\subsection{The quartic and empty branches}
+We use the classical result of Aigner \cite{Ai,At} that the only quadratic number field supporting a nontrivial point of $F_4$ is $\Q(\sqrt{-7})$. In particular no real quadratic field supports one. The exceptional field does occur, since the fourth powers of $(1+\sqrt{-7})/2$ and $(1-\sqrt{-7})/2$ sum to one.
+
+\begin{theorem}[Points with rational coordinate squares]\label{th:tri}
+Let $A,B_0,C$ be positive coprime integers with $A^2+B_0^2=C^2$, ordered so that $A$ is odd and $B_0$ is even. Put
+\begin{equation}\label{eq:trifield}
+ M(A,B_0,C)=\Q\bigl(\sqrt{AC},\sqrt{B_0 C}\bigr).
+\end{equation}
+This field is real biquadratic. It carries at least eight nontrivial points of $F_4$ and every nontrivial point over it generates the entire field. Conversely every point of $U_4$ with $x^2,y^2$ positive rationals arises from exactly one such triple up to independent signs and exchange of coordinates.
+\end{theorem}
+\begin{proof}
+The pair $(\sqrt{A/C},\sqrt{B_0/C})$ lies on $U_4$ and generates \eqref{eq:trifield}. The field has degree at most four. If the two rational square classes were dependent, it would be contained in some real quadratic field, contradicting Aigner's theorem. Hence the degree is four and the two independent signs give the biquadratic Galois group. All proper subfields are rational or real quadratic, proving the assertion for every nontrivial point. The two legs are unequal since $\sqrt2$ is irrational, so the four sign choices and the two orders give eight distinct points.
+
+Conversely, clearing denominators of the two positive rational squares and dividing by the common gcd gives a unique primitive triple up to exchange. Two odd legs are impossible modulo four and both cannot be even. Thus the parity convention fixes the order.
+\end{proof}
+
+\begin{corollary}[Rational fibres over totally real fields]\label{cor:real}
+Let $M=KL$ be totally real and $n\ge3$. A point $(x,y)\in U_n(M)$ with $x^n\in\Q$ is possible only for $n=4$. For $n=4$ the points on these fibres that are new relative to $K,L$ are precisely the sign choices and exchanges of the points of Theorem~\ref{th:tri} for which
+\[
+ M(A,B_0,C)\subseteq KL,\qquad
+ M(A,B_0,C)\not\subseteq K,\qquad M(A,B_0,C)\not\subseteq L .
+\]
+\end{corollary}
+\begin{proof}
+Both $x^n$ and $y^n$ are rational. Every embedding of $M$ into $\mathbb C$ has real image. If $n$ is odd, uniqueness of a real $n$th root forces $x,y$ to be rational, contradicting Fermat's Last Theorem \cite{Wi,TW} after clearing denominators. If $n$ is even, all images of $x$ agree up to sign, and likewise for $y$. Thus $x^2,y^2$ are positive rationals. For $n/2\ge3$ they would give a rational solution at exponent $n/2$, again impossible. At $n=4$ apply Theorem~\ref{th:tri} and Proposition~\ref{prop:test}.
+\end{proof}
+
+In Theorem~\ref{th:all} the real radicals generate a field with nonreal embeddings for $n>2$. Indeed an embedding taking $x$ to a nonreal conjugate extends to the compositum.
+
+\begin{example}[Two different mechanisms]
+For the triple $(3,4,5)$ the nontrivial points above generate $\Q(\sqrt3,\sqrt5)$ and occur in none of its three quadratic subfields. In contrast take $K=\Q(\sqrt2)$ and $L=\Q(\sqrt{-14})$. Both branches again have empty $U_4$, but now their third quadratic field is $\Q(\sqrt{-7})$. The points exhibited above in that quadratic field are new relative to the branches, while their coordinates generate only half the degree of $KL$.
+\end{example}
+
+\begin{proposition}[A negative test]\label{prop:root2}
+No real biquadratic field containing $\sqrt2$ has a nontrivial point of $F_4$.
+\end{proposition}
+\begin{proof}
+By Aigner's theorem, such a point would have to generate the field. Khawaja and Jarvis \cite[Theorem 6.3]{KJ} show that a point over a quadratic extension of $\Q(\sqrt2)$ is defined over one of
+\[
+ \Q(\sqrt2,i),\quad\Q(\sqrt2,\sqrt{-7}),\quad
+ \Q(\sqrt[4]2),\quad \Q(i\sqrt[4]2).
+\]
+Here $i^2=-1$ and the fourth root is positive. Equality with one of these quartic fields would follow by degree. The first, second and fourth are not real in these embeddings. The third is not normal, as $X^4-2$ is Eisenstein and has nonreal conjugate roots. None is the given field.
+\end{proof}
+
+Thus degree, real signature and the abstract Galois group alone do not decide existence. The real biquadratic joins $\Q(\sqrt3,\sqrt5)$ and $\Q(\sqrt2,\sqrt3)$ give opposite answers.
+
+\subsection{The quintic and the third quadratic field}
+\begin{theorem}\label{th:five}
+For distinct quadratic fields $K,L$ with third quadratic field $T$ in $KL$,
+\[
+ \#\New_{U_5}(K,L)=
+ \begin{cases}
+ 2 & T=\Q(\sqrt{-3}),\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+No nontrivial point on the Fermat quintic generates a biquadratic field.
+\end{theorem}
+\begin{proof}
+Change $Z$ to $-Z$ to use the equation with all three fifth powers summing to zero. Kraus \cite[Theorem 2 and Corollary 1]{Kr} shows that a degree-four field generated by a nontrivial point is either nonnormal with dihedral normal closure or cyclic quartic. In the biquadratic case the only possible nontrivial points in that equation are $[\zeta:\zeta^2:1]$ and $[\zeta^2:\zeta:1]$, where $\zeta$ is a primitive cube root of unity. Returning to affine coordinates on $U_5$, the points $(-\zeta,-\zeta^2)$ and its swap both work by $\zeta+\zeta^2=-1$. They generate $\Q(\sqrt{-3})$. Apply Corollary~\ref{cor:bi}.
+\end{proof}
+
+For example, $\Q(\sqrt2)$ and $\Q(\sqrt{-6})$ have empty $U_5$ and together acquire precisely these two points. For a multiple $n$ of $5$, raising each coordinate to $n/5$ maps $U_n$ into $U_5$. Thus a biquadratic field missing $\sqrt{-3}$ has empty $U_n$ for every such $n$. Similarly Proposition~\ref{prop:root2} excludes every exponent divisible by four over its stated fields.
+
+\begin{corollary}[All multiples of five]\label{cor:five}
+Let $M$ be biquadratic and $n=5h$ with $h\ge1$. The following table gives all nonempty cases. In each row every point of $U_n(M)$ has the indicated smallest field. Write $\zeta_{12}$ for a primitive twelfth root of unity.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Index condition & Field condition & $\#U_n(M)$ & Smallest field\\ \midrule
+$\gcd(h,6)=1$ & $\sqrt{-3}\in M$ & $2$ & $\Q(\sqrt{-3})$\\
+$h\equiv2,10\bmod12$ & $M=\Q(\zeta_{12})$ & $8$ & $M$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For two quadratic branches generating $M$, the first row contributes new points exactly when $\Q(\sqrt{-3})$ is the third field. The second row always contributes all eight.
+\end{corollary}
+\begin{proof}
+The ordered pair $(x^h,y^h)$ must be the two primitive sixth roots in some order by Theorem~\ref{th:five}. Thus $x,y$ are roots of unity and $M$ contains $\sqrt{-3}$. Its roots of unity form a cyclic group of order $w$ divisible by six. Since the cyclotomic degree $\varphi(w)$ divides four, $w=6$ or $12$. Indeed any prime dividing $w$ has predecessor dividing four, and a factor five together with three would already give degree at least eight. The exponents of two and three now follow from Euler's formula. The case $w=12$ is equivalent to $M=\Q(\zeta_{12})$.
+
+An element of order six has an $h$th root in this group precisely when $6\mid w/\gcd(w,h)$, in which case there are $\gcd(w,h)$ choices. This gives the two rows after accounting for both orders and the independent choices of roots. In the first row the roots have order six. In the second they all have order twelve, since an even power of an element of order six cannot have order six. The field assertions follow.
+\end{proof}
+
+In particular the same join $\Q(i,\sqrt{-3})$ supports no point generating it on $F_5$, but exactly eight such nontrivial points on $F_{10}$. This change is caused by lifting roots of unity.
+
+\section{How many distinct biquadratic fields occur?}\label{sec:count}
+
+Fix a positive squarefree integer $d$, allowing $d=1$, and consider the smooth diagonal quartic
+\[
+ C_d:\quad X^4+dY^4=Z^4 .
+\]
+For real $B\ge2$ let $\TT_d(B)$ be the set of positive integer pairs $(m,n)$ satisfying
+\begin{equation}\label{eq:region}
+ m>\sqrt d\,n,\quad m^2+dn^2\le B,\quad
+ \gcd(m,n)=\gcd(m,d)=1,\quad m^2+dn^2\ \text{odd}.
+\end{equation}
+Use the letters
+\begin{equation}\label{eq:param}
+ A=m^2-dn^2,\qquad B_0=2mn,\qquad C=m^2+dn^2 .
+\end{equation}
+They are positive, pairwise coprime integers with $A^2+dB_0^2=C^2$. Indeed an odd prime dividing two must divide $m$ and either $n$ or $d$, and $A,C$ are odd. The point $(\sqrt{A/C},\sqrt{B_0/C})$ lies on $C_d$, with smallest field
+\[
+ M_d(m,n)=\Q(\sqrt{AC},\sqrt{B_0 C}).
+\]
+The ratio $B_0/(C+A)=n/m$ recovers the parameter. For $d=1$ these are precisely the primitive Pythagorean triples with odd first leg. To see surjectivity, the coprime integers $(C+A)/2,(C-A)/2$ have square product $(B_0/2)^2$, hence both are squares. For other $d$ we count just the parameters in \eqref{eq:region}.
+
+\begin{theorem}[Distinct specialization fields]\label{th:count}
+Fix a number field $R$ and write $D_d(B;R)$ for the number of distinct degree-four fields $M_d(m,n)$ from \eqref{eq:region} satisfying $M_d(m,n)\cap R=\Q$. For every $\eps>0$,
+\begin{equation}\label{eq:asymp}
+ D_d(B;R)=c_d B+O_{d,R,\eps}(B^{2/3+\eps}),\qquad
+ c_d=\frac{1}{2\pi\sqrt d}
+       \prod_{\substack{p\mid d\\p\ {\rm odd\ prime}}}\frac{p}{p+1}.
+\end{equation}
+The number of parameters failing to give degree four, meeting $R$ nontrivially, or sharing their field with a different parameter in the same range is $O_{d,R,\eps}(B^{2/3+\eps})$. Every degree-four field counted is real biquadratic.
+\end{theorem}
+
+For $d=1$ each counted field has the empty-proper-subfield property for $U_4$ by Theorem~\ref{th:tri}. For $d>1$ the degree assertion concerns the constructed point. There may be other points over proper subfields of that field. In particular \eqref{eq:asymp} orders the fields by the existence of a parameter of bounded height, without assuming any uniform point bound for a single field.
+
+\subsection{The size of the parameter set}
+\begin{lemma}\label{lem:area}
+We have $\#\TT_d(B)=c_dB+O_d(\sqrt B\log(2B))$.
+\end{lemma}
+\begin{proof}
+In coordinates $(m,\sqrt d\,n)$ the region is a sector of angle $\pi/4$ and radius $\sqrt B$. Its area in $(m,n)$ is $\pi B/(8\sqrt d)$. At 2 the admissible fraction is $1/2$, since for odd $d$ the two coordinates have opposite parity and for even $d$ only $m$ must be odd. At each odd prime $p\mid d$ the fraction is $1-1/p$, and elsewhere coprimality gives $1-1/p^2$.
+
+For an error estimate impose the conditions at primes dividing $2d$ by residue classes modulo $2d$. At all remaining primes use
+$\sum_{k\mid\gcd(m,n),\ (k,2d)=1}\mu(k)$, with $\mu$ the M\"obius function. After scaling both coordinates by $k$, the residue classes are permuted within the allowed set. Counting in a fixed class gives the scaled area divided by $(2d)^2$ with error $O_d(1+\sqrt B/k)$, by covering the boundary with squares of side $2d$. Sum up to $\sqrt B$ and extend the absolutely convergent main series to infinity at cost $O_d(\sqrt B)$. Using $\prod_{p>2}(1-p^{-2})=8/\pi^2$ gives the formula.
+\end{proof}
+
+\subsection{Recovering the squarefree parts from a field}
+For a positive integer $u$ write $u=\sfk(u)s(u)^2$ with $\sfk(u)$ squarefree and $s(u)>0$. Set
+\[
+ (A,B_0,C)=(a r_1^2,b r_2^2,c r_3^2),\qquad W=r_1r_2r_3.
+\]
+Thus $a,b,c$ are pairwise coprime. We use $W$ to measure the square factors lost on passing to a field.
+
+\begin{lemma}\label{lem:recover}
+The field $M_d(m,n)$ has degree less than four exactly when two or more of $a,b,c$ equal one. In degree four the field determines the unordered triple $\{a,b,c\}$, and conversely.
+\end{lemma}
+\begin{proof}
+The candidate quadratic subfields have squarefree radicands $ac,bc,ab$, the third being the square class product of the first two. Dependence is equivalent to at least one of the three products being one, by pairwise coprimality. In degree four they give all three quadratic subfields. A quadratic field has a unique positive squarefree radicand when real, by squaring a linear combination of $1$ and a radical. The three pairwise gcds of $ac,bc,ab$ recover $a,b,c$ up to permutation. The converse follows by adjoining square roots of any two products. In particular isomorphism and equality of these embedded fields agree, by normality.
+\end{proof}
+
+\begin{corollary}[A test for given real quadratic branches]\label{cor:test}
+Let $K,L$ be distinct real quadratic fields. Compute the three positive squarefree radicands of the quadratic subfields of $KL$, and take their three pairwise gcds. There is a new nontrivial point on a rational fibre $x^4\in\Q$ precisely when some ordering $(a,b,c)$ of these gcds permits
+\[
+ a^2 r_1^4+b^2 r_2^4=c^2 r_3^4,\qquad r_i\in\Z_{>0},
+\]
+with $\gcd(a r_1^2,b r_2^2,c r_3^2)=1$.
+\end{corollary}
+\begin{proof}
+For necessity apply Corollary~\ref{cor:real} and Lemma~\ref{lem:recover}. Conversely the indicated integers give a primitive Pythagorean triple. To see that it recovers the given field, note that each prime in the three original radicands occurs in exactly two of them, since their product is a square. Thus their three pairwise gcds are pairwise coprime and their pairwise products recover the radicands. Theorem~\ref{th:tri} now gives the point and the claim about both branches.
+\end{proof}
+
+\begin{example}
+For $\Q(\sqrt3,\sqrt{11})$ the gcds are $1,3,11$. No prime congruent to $3\bmod4$ can divide the hypotenuse of a primitive Pythagorean triple, since otherwise $-1$ would be a square modulo that prime. Thus $c=1$. The odd leg has square $9\bmod16$ since its squarefree part is 3 or 11. The even leg has odd squarefree part and is therefore divisible by four. This gives $9\equiv1\bmod16$, a contradiction. This test excludes all rational fibres, leaving points with $x^4\notin\Q$ undecided by this argument.
+\end{example}
+
+\subsection{Controlling the large square factors}
+\begin{lemma}\label{lem:lattice}
+A sublattice $\Lambda\subseteq\Z^2$ of index $J$ contains $O(1+H^2/J)$ vectors in $[-H,H]^2$ primitive in $\Z^2$, with an absolute constant.
+\end{lemma}
+\begin{proof}
+Choose a shortest nonzero lattice vector $v$. It extends to a lattice basis because it is primitive in $\Lambda$. The lines parallel to $v$ carrying lattice vectors are spaced $J/|v|$ apart by the determinant formula. On the central line at most two vectors are primitive in $\Z^2$. There are $O(H|v|/J)$ other lines meeting the box, each with $O(1+H/|v|)$ lattice points. If the box has a nonzero lattice point, $|v|\le\sqrt2H$, giving the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For $T=B^{1/3}$ and each $\eps>0$ one has
+\[
+ \#\{(m,n)\in\TT_d(B): W>T\}\ll_{d,\eps} B^{2/3+\eps}.
+\]
+\end{lemma}
+\begin{proof}
+For a positive integer $k$ first bound the number of parameters with $k\mid W$. Since $A,B_0,C$ are coprime this is equivalent to $k^2\mid AB_0 C$. At a prime power $p^e\Vert k$, all of $p^{2e}$ must divide one factor. For odd $p\nmid d$, divisibility of $B_0$ puts one coordinate at zero modulo $p^{2e}$. For $A$ or $C$, the coordinate $n$ must be a unit modulo $p$, and
+\[
+ m\equiv \lambda n\pmod{p^{2e}},\qquad
+ \lambda^2\equiv d\ \text{or}\ -d\pmod{p^{2e}} .
+\]
+Each sign gives at most two roots by simple lifting. Thus at most six linear congruences suffice, each defining a lattice of index $p^{2e}$. For odd $p\mid d$ only $B_0$ is possible since $p\nmid m$. At 2, only $B_0$ is even, and primitivity forces one coordinate to vanish modulo $2^{2e-1}$ if $2^{2e}\mid B_0$.
+
+By the Chinese remainder theorem each combination defines a lattice of index at least $k^2/2$. Apply Lemma~\ref{lem:lattice} with $H=\sqrt B$. With $\omega(k)$ the number of distinct prime divisors, the bound is
+\begin{equation}\label{eq:divisor}
+ \ll 6^{\omega(k)}(1+B/k^2).
+\end{equation}
+For every $\delta>0$ one has $6^{\omega(k)}\ll_\delta k^\delta$, since $6\le p^\delta$ outside a fixed finite set of primes.
+
+If $W>T$ has a prime divisor larger than $T$, that prime is at most $\sqrt B$ since its square divides one of $A,B_0,C$, all at most $B$. Otherwise multiply prime factors of $W$ with repetition until the product first exceeds $T$. In either case there is a divisor $T<k\le T^2$, using $\sqrt B\le B^{2/3}$. Summing \eqref{eq:divisor} over that interval costs
+$O_\delta(T^{2\delta}(T^2+B/T))$. Choose $\delta$ sufficiently small in terms of $\eps$.
+\end{proof}
+
+\subsection{The collision argument}
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+Discard the exceptional set in Lemma~\ref{lem:tail}. The number of remaining ordered triples $(r_1,r_2,r_3)$ is at most
+\[
+ \sum_{r_1r_2\le T}\left\lfloor\frac{T}{r_1r_2}\right\rfloor
+ \le T(1+\log T)^2 .
+\]
+For fixed $r_i$, if two of $a,b,c$ equal one, two coordinates of $(A,B_0,C)$ are specified. The relation $A^2+dB_0^2=C^2$ determines the third positive coordinate if it exists. This discards $O(T(1+\log T)^2)$ possible parameters by the recovery of $n/m$. If a biquadratic field meets $R$ nontrivially, some quadratic subfield of $R$ has radicand $ab,ac$ or $bc$. There are finitely many such subfields, and each fixed product permits only finitely many pairs of positive divisors. The same argument discards $O_R(T(1+\log T)^2)$ parameters.
+
+Suppose two remaining parameters give the same field. Write $(U_1,U_2,U_3)=(A,B_0,C)$ and use primes for the second triple. By Lemma~\ref{lem:recover} there is a permutation $\sigma$ of the three positions with
+\begin{equation}\label{eq:rescale}
+ U'_i=\lambda_i U_{\sigma(i)},\qquad
+ \lambda_i=(r'_i/r_{\sigma(i)})^2>0.
+\end{equation}
+For fixed square factors and permutation, the rows of the two equations
+\[
+ U_1^2+dU_2^2-U_3^2=0,\qquad
+ \lambda_1^2 U_{\sigma(1)}^2+
+ d\lambda_2^2 U_{\sigma(2)}^2-\lambda_3^2 U_{\sigma(3)}^2=0
+\]
+are linear forms in the three squared coordinates. If independent, their common kernel is a line. Positivity and primitivity give at most one possible first triple, since positive vectors whose coordinate squares are proportional are themselves proportional. The second triple is then fixed.
+
+If the forms are proportional, the coefficient signs force positive proportionality and $\sigma(3)=3$. For the identity permutation all $\lambda_i$ are equal, so primitivity makes the triples identical. For the transposition of the first two positions one needs $\lambda_1^2=d\lambda_3^2$. The positive squarefree integer $d$ must then equal one. All $\lambda_i$ are again equal, and primitivity would exchange an odd first leg with an even second leg, which is forbidden. Thus the proportional case never gives a collision of distinct parameters.
+
+The number of ordered pairs of distinct retained parameters giving the same field is therefore $O(T^2(1+\log T)^4)$, by the six permutations and the two choices of square-factor triples. Each parameter discarded earlier can spoil uniqueness for at most one previously unique retained parameter. This proves the claimed bound on exceptional parameters. Subtracting these losses from Lemma~\ref{lem:area}, and using that same lemma for the upper bound, gives \eqref{eq:asymp}.
+\end{proof}
+
+\begin{corollary}\label{cor:abundance}
+There is an infinite sequence of jointly linearly disjoint real biquadratic fields, each supporting at least eight nontrivial Fermat quartic points and none over any proper subfield. For large $X$ the number of real biquadratic fields of absolute discriminant at most $X$ supporting such points is $\gg X^{1/6}$.
+\end{corollary}
+\begin{proof}
+At each step take $R$ in Theorem~\ref{th:count} to be the compositum of the preceding fields, with $d=1$. The new field is Galois and intersects $R$ trivially, so its adjunction multiplies the degree by four. Apply Theorem~\ref{th:tri}.
+
+For the second assertion use the four linearly independent algebraic integers $1,\sqrt{ab},\sqrt{ac},\sqrt{bc}$. The trace pairing on them is diagonal with entries $4,4ab,4ac,4bc$. The field discriminant divides their discriminant $256(abc)^2$, which is at most $256 B^6$. Taking $B=(X/256)^{1/6}$ proves the lower bound. This argument gives no matching upper bound ordered by discriminant.
+\end{proof}
+
+\begin{remark}[What the count leaves open]
+A repeated unordered triple of squarefree parts means that two primitive solutions can arise from the same three coefficients, possibly in different positions, in a diagonal quartic
+\[
+ a^2 r_1^4+d b^2 r_2^4=c^2 r_3^4 .
+\]
+The two linear equations used above depend on the unknown square factors. The estimate bounds how often this can happen in the parameter range. It does not show injectivity at unbounded height, nor exclude points with irrational coordinate squares in the same fields.
+\end{remark}
+
+\section{Quartic points outside the triangle construction}\label{sec:second}
+
+For a real biquadratic field $M$, let $G=\Gal(M/\Q)$ and let $\mathcal D$ be the group of eight signed permutations of the affine coordinates. Both act on $U_4(M)$, and their actions commute. The $\mathcal D$-orbit of any point has eight elements. Indeed $x,y$ are nonzero and $x=\pm y$ would force $x^4=1/2$, so that the totally real field $M$ would contain a root of $T^4-2$ by inversion. This is impossible by Eisenstein and the nonreal conjugates.
+
+\begin{proposition}[The two kinds of stable orbit]\label{prop:orbit}
+For $P=(x,y)\in U_4(M)$ the orbit $\mathcal D P$ is stable under $G$ precisely when one of the following mutually exclusive conditions holds.
+\begin{enumerate}
+\item $x^2,y^2\in\Q$.
+\item $(x+y)^2,(x-y)^2\in\Q$.
+\end{enumerate}
+If neither holds, the combined orbit under $G$ and $\mathcal D$ has size $16$ or $32$.
+\end{proposition}
+\begin{proof}
+Every point generates $M$ by Aigner's theorem. For a stable orbit, each $\sigma\in G$ therefore determines a unique $d_\sigma\in\mathcal D$ with $\sigma P=d_\sigma P$, and these four elements are distinct. Commutation gives $d_{\sigma\tau}=d_\tau d_\sigma$. Their image is a Klein four subgroup. The nonidentity involutions of $\mathcal D$ are $-I$, the two individual sign changes and the two maps $(x,y)\mapsto\pm(y,x)$. An individual sign change does not commute with a swap. Hence the image consists either of all diagonal signs or of $\{I,-I,S,-S\}$, where $S$ exchanges the two coordinates. In the second case the group acts by independent signs on $x+y,x-y$. Taking squares gives the two alternatives.
+
+Conversely, either pair of rational squares gives just the indicated sign action, so the orbit is stable. Both conditions together would force $xy$ rational as well as $x^2,y^2$ rational, giving a field of degree at most two. Finally $G$ acts on the set of $\mathcal D$-orbits with orbit lengths dividing four, proving the last assertion.
+\end{proof}
+
+The second case gives a different conic. Set $s=x+y$, $t=x-y$. The condition becomes
+\begin{equation}\label{eq:otherconic}
+ s^4+6s^2t^2+t^4=8 .
+\end{equation}
+For $s^2,t^2$ positive rationals we may write them as $A/C,B_0/C$ with positive integers of common gcd one. They then satisfy $A^2+6AB_0+B_0^2=8C^2$. The rational point $(1,1)$ on the affine conic corresponds to the deleted coordinates. Intersecting the conic with lines through it gives the following family.
+
+\begin{theorem}[A disjoint family of fields]\label{th:second}
+Take coprime positive integers $u,v$ of opposite parity with
+\[
+ 1<u/v<\sqrt8-1,\qquad u^2\le B.
+\]
+Put
+\begin{equation}\label{eq:secondparam}
+ A=7v^2-2uv-u^2,\quad B_0=7u^2-2uv-v^2,\quad C=6uv-u^2-v^2 .
+\end{equation}
+Then the real biquadratic field $M=\Q(\sqrt{AC},\sqrt{B_0C})$ supports at least eight nontrivial points of $F_4$, all new over every proper subfield. No point of $U_4(M)$ has $x^4\in\Q$. In particular no field here occurs in Theorem~\ref{th:tri}.
+
+For each fixed number field $R$, the number of distinct such fields intersecting $R$ trivially is
+\begin{equation}\label{eq:secondasymp}
+ \frac{2}{\pi^2}\left(1-\frac{1}{\sqrt8-1}\right)B
+ +O_{R,\eps}(B^{2/3+\eps})\qquad(\eps>0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The parameter range gives $0<A<C<B_0$, since $C-A=8v(u-v)$ and $B_0-C=8u(u-v)$. The ratio $(B_0-C)/(C-A)=u/v$ recovers the slope. Expansion gives
+\[
+ A^2+6AB_0+B_0^2=8C^2 .
+\]
+Thus with $s_0=\sqrt{A/C}$, $t_0=\sqrt{B_0/C}$, equation~\eqref{eq:otherconic} gives
+\[
+ x=(s_0+t_0)/2,\qquad y=(s_0-t_0)/2,\qquad x^4+y^4=1 .
+\]
+The coordinates are nonzero and recover $s_0,t_0$ by addition and subtraction. As in Theorem~\ref{th:tri}, Aigner's theorem makes their field biquadratic and excludes all nontrivial points over its proper subfields. Signs and exchange give eight points.
+
+All three integers in \eqref{eq:secondparam} are $3\bmod4$, since just one of $u,v$ is even. They are pairwise coprime. An odd prime common to $A,C$ divides $v(u-v)$, but $C$ reduces to $-u^2$ if $v$ vanishes and to $4v^2$ if $u=v$ modulo that prime. Neither can vanish by coprimality. The conic equation shows that any odd prime dividing two of the entries divides the third. Consequently each of the three squarefree parts is $3\bmod4$ and has a prime divisor $3\bmod4$. By Lemma~\ref{lem:recover}, whose proof uses only pairwise coprimality, these parts are determined up to permutation by $M$. None can be the squarefree part of the hypotenuse of a primitive Pythagorean triple. Corollary~\ref{cor:real} proves the exclusion of every rational fibre.
+
+For the count, the region $0<u\le\sqrt B$, $u/(\sqrt8-1)<v<u$ has area $(1-1/(\sqrt8-1))B/2$. Opposite parity and coprimality have density $4/\pi^2$ by the same M\"obius sum as in Lemma~\ref{lem:area}, with error $O(\sqrt B\log(2B))$ in the count.
+
+We detail the changes needed in the estimates for exceptional parameters. For $W=s(A)s(B_0)s(C)$, where $s(\cdot)$ denotes the square factor function of Section~\ref{sec:count}, an odd prime power $p^e\Vert k$ with $k\mid W$ forces one of the three forms to vanish modulo $p^{2e}$. Modulo odd primes a primitive pair gives a projective root of that form. Each form has discriminant $32$, so has at most two projective roots, each simple. In the chart where one coordinate is a unit we can divide by that coordinate squared. Simple lifting gives one linear congruence of index $p^{2e}$ per root, including the root at infinity when the leading coefficient vanishes modulo $p$. There is no factor at 2. Thus \eqref{eq:divisor} holds unchanged. Each entry is at most $7B$, so a single prime in $W$ is at most $\sqrt{7B}$. This is at most $B^{2/3}$ for sufficiently large $B$. The same divisor selection gives $O_\eps(B^{2/3+\eps})$ parameters with $W>B^{1/3}$.
+
+For the rest the square-factor triples again number $O(T(1+\log T)^2)$ with $T=B^{1/3}$. Specifying two coordinates of the conic permits at most two choices of the third, so exclusion of intersections with $R$ costs $O_R(T(1+\log T)^2)$. For two equal fields, \eqref{eq:rescale} still applies. The conic in projective coordinates $(U_1,U_2,U_3)$ has equation
+\[
+ Q(U)=U_1^2+6U_1U_2+U_2^2-8U_3^2=0 .
+\]
+It is nonsingular since its symmetric matrix has determinant $64$. The second triple imposes a second nonsingular conic $Q(\lambda_1 U_{\sigma(1)},\lambda_2 U_{\sigma(2)},\lambda_3 U_{\sigma(3)})=0$. Unless the two forms are proportional, B\'ezout's theorem gives at most four projective possibilities and primitivity fixes the positive representative. Proportionality forces $\sigma(3)=3$ by the position of the cross term and all positive $\lambda_i$ equal by the square coefficients. Primitivity fixes the scale, and $A<B_0$ excludes a swap. Thus the parameters would be identical. Summing over the same six permutations and pairs of square-factor triples proves \eqref{eq:secondasymp}.
+\end{proof}
+
+\begin{example}
+With $(u,v)=(3,2)$ the triple is $(7,47,23)$. The point
+\[
+ \left(\frac{\sqrt{161}+\sqrt{1081}}{46},
+       \frac{\sqrt{161}-\sqrt{1081}}{46}\right)
+\]
+generates $\Q(\sqrt{161},\sqrt{1081})$. Its third quadratic subfield has radicand $329=7\cdot47$. None of these three branches contains a nontrivial point. Even the full join contains no nontrivial point obtained by taking square roots of the legs of a rational right triangle normalized to hypotenuse one.
+\end{example}
+
+The two asymptotics use different height conventions. They give disjoint collections of fields, each infinite and each permitting successive choices disjoint from any prescribed finite compositum. They do not give a single asymptotic ordered by field discriminant.
+
+\section{Prescribing the fields that have points}\label{sec:inverse}
+
+Here we ask about all points of a smooth projective curve, including those at infinity. Fix a finite Galois extension $M/\Q$ and a subfield $F\subseteq M$ Galois over $\Q$ of degree $f>1$. The aim is to construct a curve $C$ for which, simultaneously for every $\Q\subseteq E\subseteq M$,
+\begin{equation}\label{eq:threshold}
+ C(E)\ne\varnothing\quad\Longleftrightarrow\quad F\subseteq E .
+\end{equation}
+For $F=M$ the condition says that $C(M)$ is nonempty and every one of its points generates $M$. The intermediate fields $E$ need not be Galois.
+
+\begin{theorem}[A prescribed minimal field]\label{th:inverse}
+With $F,M,f$ as above, choose an integer $r\ge2$ and a positive integer $k$ with $r\mid kf$ and $(r-1)(kf-2)\ge4$. There is a smooth projective geometrically integral curve $C/\Q$ of genus
+\[
+ g=\frac{(r-1)(kf-2)}{2}
+\]
+satisfying \eqref{eq:threshold}. It has at least $kf$ distinct affine $F$-points generating $F$, and at least $2kf$ when $r$ is even. They may all be taken away from the ramification of a degree-$r$ map to $\PP^1$.
+\end{theorem}
+
+\begin{lemma}[Primes detecting the excluded fields]\label{lem:detect}
+Let $h\in\Z[X]$ be the monic minimal polynomial of an integral primitive element of $F$. There is a finite nonempty set $\mathcal P$ of rational primes such that $h$ has no root modulo any $p\in\mathcal P$, and every intermediate $E$ missing $F$ admits an embedding into $\Q_p$ for some $p\in\mathcal P$.
+\end{lemma}
+\begin{proof}
+Write $G=\Gal(M/\Q)$ and $N=\Gal(M/F)$, normal since $F/\Q$ is Galois. For each $\sigma\in G\setminus N$ choose a distinct unramified prime $p$ of $\Q$, avoiding $\disc(h)$, with a prime of $M$ above it having Frobenius $\sigma$. Chebotarev's theorem \cite{Neu} gives arbitrarily many primes in the conjugacy class, and changing the prime above $p$ realizes the desired element. The roots of $h$ are distinct modulo this prime. Frobenius acts without fixed points on them, since each root generates the normal field $F$, and $\sigma$ acts nontrivially there. Thus $h$ has no root in $\F_p$.
+
+If $F\not\subseteq E$, the subgroup fixing $E$ pointwise contains some $\sigma\notin N$. At its chosen prime the decomposition group is generated by $\sigma$ since the prime is unramified. Under the embedding of $M$ in its completion the elements of $E$ are therefore fixed by the local Galois group. They lie in $\Q_p$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:inverse}]
+Take $h$ and $\mathcal P$ as in Lemma~\ref{lem:detect}, put $P=\prod_{p\in\mathcal P}p$, and define
+\[
+ H(X)=\prod_{j=0}^{k-1}h(X-j),\qquad N_0=kf .
+\]
+The factors are distinct monic irreducibles, since translation changes the coefficient of degree $f-1$ by $-fj$. All $N_0$ roots are distinct, belong to $F$ and individually generate it. No factor has a root modulo any prime of $\mathcal P$.
+
+Choose a positive integer $t$ such that $H(X)+P^{r-1}t^r$ is separable. There are only finitely many forbidden choices, since a repeated root must be a root of $H'$ and hence give a specified value of $t^r$. Take the smooth projective model of
+\begin{equation}\label{eq:family}
+ Y^r=P H(X)+(Pt)^r .
+\end{equation}
+Every root $\alpha$ of $H$ provides $(\alpha,Pt)$, and also $(\alpha,-Pt)$ when $r$ is even. The ordinate is nonzero, giving unramified points. At any simple zero of the right side, the equation in $Y$ is Eisenstein over the local ring of the geometric line. Thus the cover is geometrically integral of degree $r$. Each of its $N_0$ finite zeros gives total ramification. Elsewhere over finite $X$ the derivative with respect to $Y$ is nonzero. At infinity set $u=1/X$, $v=Yu^{N_0/r}$. At $u=0$ the equation becomes $v^r=P$, with $r$ distinct nonzero geometric roots. These give all the points over infinity, with no ramification. Riemann--Hurwitz gives $2g-2=-2r+N_0(r-1)$.
+
+It remains to exclude \emph{all} points over the unwanted fields. Fix $p\in\mathcal P$ and normalize $v_p(p)=1$. For $x\in\Z_p$, the absence of roots gives $v_p(H(x))=0$. Hence $P H(x)$ has valuation one and $(Pt)^r$ has valuation at least $r$. If $v_p(x)<0$, monicity and integral coefficients give $v_p(H(x))=N_0v_p(x)$. The valuation of the sum in \eqref{eq:family} is then $1+N_0v_p(x)$. In both cases it is $1\bmod r$, impossible for an $r$th power. At infinity $v^r=P$ fails for the same reason. Consequently $C(\Q_p)$ is empty. Lemma~\ref{lem:detect} excludes every $E$ missing $F$. The displayed $F$-points prove the reverse implication.
+\end{proof}
+
+The proof separates two tasks. The selected primes prevent descent anywhere below the prescribed field in the diagram. Translation supplies many points at the desired field while preserving those local obstructions. For example, for any fixed nontrivial Galois compositum $M=KL$ with $K,L$ proper, take $F=M$, $r=2$, and $k$ even and sufficiently large. This yields arbitrarily large finite values of $\#\New_C(K,L)$ as the curve varies, by Faltings and the lower bound in Theorem~\ref{th:inverse}. No assertion of uniformity in genus is involved.
+
+\subsection{A genus-three example over a fixed biquadratic field}
+\begin{example}\label{ex:explicit}
+Let $M=\Q(\sqrt2,\sqrt3)$ and put $h(X)=X^4-10X^2+1$. The smooth projective curve with affine model
+\begin{equation}\label{eq:explicit}
+ Y^2=385\bigl(h(X)h(X-1)+385\bigr)
+\end{equation}
+has at least sixteen $M$-points and none over any proper subfield of $M$.
+\end{example}
+\begin{proof}
+The roots of $h$ are $\pm\sqrt2\pm\sqrt3$ with independent signs. Each generates $M$ since the inverse of $\sqrt2+\sqrt3$ is $\sqrt3-\sqrt2$ and all other roots are conjugate. For $p=5,7,11$ the following table gives the quadratic characters and the set of residues of $h$ by direct evaluation.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$p$ & $(2/p)$ & $(3/p)$ & $\{h(x):x\in\F_p\}$\\ \midrule
+5 & $-1$ & $-1$ & $\{1,2\}$\\
+7 & $1$ & $-1$ & $\{1,5,6\}$\\
+11 & $-1$ & $1$ & $\{1,2,3,9,10\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $(a/p)$ is the Legendre symbol. The three primes split respectively in the quadratic fields of radicands $6,2,3$, hence each such field embeds in the indicated completion. Since $385=5\cdot7\cdot11$, the valuation argument of Theorem~\ref{th:inverse} excludes points at all three completions.
+
+For separability, reduce $h(X)h(X-1)+385$ modulo 3. The polynomial becomes
+$X^8-X^7+X^6-X^5+X^3+X^2+X-1$. The successive monic remainders on division by its derivative and then by the preceding remainders are $X^4+X^3+X$, $X^3+1$, and $1$. Thus it is squarefree, and the genus is three. Each root of $h(X)h(X-1)$ gives ordinates $\pm385$, yielding sixteen points.
+\end{proof}
+
+Over exactly this $M$ the Fermat quartic has no nontrivial point by Proposition~\ref{prop:root2}. The two genus-three curves have very different arithmetic over the same field diagram. Equation~\eqref{eq:explicit} even excludes the points at infinity over every proper subfield.
+
+\subsection{The scope of the local construction}
+For several proposed minimal fields one needs a common obstruction at each selected prime. Here is the precise test for the unramified method. Put $G=\Gal(M/\Q)$, $H_E=\Gal(M/E)$, let $\mathcal A$ be a nonempty conjugation-stable antichain of fields, and take one $F$ per conjugacy class in forming $T=\coprod G/H_F$. Call $E$ excluded if it contains no member of $\mathcal A$.
+
+\begin{proposition}\label{prop:local}
+If each excluded $E$ has an element of $H_E$ fixing no member of $T$, the construction of Theorem~\ref{th:inverse} realizes the upward closure of $\mathcal A$ with degree parameter $k|T|$, assuming $r\mid k|T|$ and $(r-1)(k|T|-2)\ge4$. Each $F\in\mathcal A$ has at least $k|N_G(H_F)/H_F|$ marked points generating it, twice this many for even $r$. Conversely, if the test fails at $E$, any curve with points over every prescribed field has points over every completion of $E$ above primes unramified in $M$.
+\end{proposition}
+\begin{proof}
+Use the product of the minimal polynomials of integral primitive elements of the representatives, translating to keep all marked abscissas distinct, including across the $k$ copies. Its roots carry the indicated permutation action. For each $F$, the roots generating $F$ in one copy correspond to the isomorphisms from its representative to $F$. There are $|N_G(H_F)/H_F|$ of these by Galois theory, with $N_G$ denoting the normalizer. For each excluded field select Frobenius as in Lemma~\ref{lem:detect}, avoiding the discriminant of the whole product. The no-root and embedding arguments and then \eqref{eq:family} apply verbatim. If there is no exclusion, use $P=1$.
+Conversely, choose a place $w$ of $M$ above $v$ of $E$. At an unramified rational prime the group of $M_w/E_v$ is a cyclic subgroup of $H_E$. If its generator fixes a coset, the group fixes a prescribed conjugate field pointwise. This embeds that field in $E_v$ and supplies a point.
+\end{proof}
+
+The restriction concerns this local method. Without a genus requirement, arbitrary stable antichains are attainable even with a prescribed finite set of points. Indeed, in Theorem~F of the preprint \cite{PM} take the base $\Q$, degree bound one, and the pairs $(\alpha,0)$ for all roots just described in one copy. The resulting complete point sets give exactly the required support. Theorem~\ref{th:inverse} retains a separate purpose through its explicit obstructing primes, genus and unramified marked points.
+
+\section{Support spectra and further questions}\label{sec:agenda}
+\subsection{Minimal fields and individual points}
+For finite Galois $M/\Q$ put
+\[
+ \mathcal S_n(M)=\{E:\Q\subseteq E\subseteq M,\ U_n(E)\ne\varnothing\}.
+\]
+This upper set is determined by its conjugation-stable antichain of minima. A field $E_P$ need not be minimal in the support. Every point descends to a minimum precisely when every occurring $E_P$ is minimal, by \eqref{eq:fields}. For $n\ge3$ there is no rational minimum by Fermat's last theorem \cite{Wi,TW}.
+
+\begin{proposition}[Cubic support]\label{prop:cubsupport}
+If $\Gal(M/\Q)$ is elementary abelian of exponent two, the minima of $\mathcal S_3(M)$ are exactly the supporting quadratic fields in $M$.
+\end{proposition}
+\begin{proof}
+Take the flex $[1:-1:0]$ as origin on $F_3$. The deleted points are exactly the nine points killed by three. Indeed the tangent at each coordinate-zero point meets the cubic there with multiplicity three, by substitution, so the chord law kills each by three. In characteristic zero there are exactly nine such points. There is no point of order two over $M$. On the model of Proposition~\ref{prop:cubic} (the birational identification extends by smooth projectivity and sends the chosen origin to infinity), such a point requires $u^3=432$, of degree three over $\Q$.
+
+If a minimum $E$ had degree at least four, choose distinct nonidentity involutions $\sigma,\tau$ of $E/\Q$. For $P\in U_3(E)$, each of $P+\rho P$, with $\rho=\sigma,\tau,\sigma\tau$, belongs to a proper subfield and so is killed by three. Hence all three involutions negate $3P$. The first two together fix it, giving $2(3P)=0$, impossible. Conversely every supporting quadratic is minimal.
+\end{proof}
+
+\begin{example}[Two minima and points above both]
+Take $A=\Q(\sqrt{-15})$ and $B=\Q(\sqrt{93})$. On the elliptic model take the infinite-order point $P$ over $A$ from Proposition~\ref{prop:cubic}. For a point $Q$ over $B$ take $x+y=1/2$, $x-y=\sqrt{93}/6$ in the cubic formula there. Its coordinates are nonzero and its elliptic ordinate is nonzero. Both points change sign under their respective conjugations. For every positive integer $j$, neither single sign change fixes $jP+Q$. The double change cannot fix it either, since then $2jP=-2Q$ would lie over $\Q$ despite being negated under conjugation and of infinite order. Thus all these distinct sums generate $AB$, and at most nine are deleted. Both minima coexist with infinitely many points descending to neither.
+\end{example}
+
+For biquadratic $M$, Theorem~\ref{th:five} classifies all quintic points. In degree four if $\sqrt{-7}\in M$, then $\Q(\sqrt{-7})$ is the unique minimum. Otherwise the support is empty or consists of $M$ alone. Deciding between these last cases in general and determining all points above a quadratic minimum are separate problems. In degree three the proposition reduces support to three quadratic tests. Classify the simultaneous outcomes as the square classes vary, and determine which points generate $M$ using the group law, including torsion.
+
+\subsection{Powers, local conditions and changing the exponent}
+Equation~\eqref{eq:fibre} gives
+\[
+ U_n(E)\ne\varnothing\iff \exists t\in E\setminus\{0,1\}:
+             t,1-t\in E^{\times n}.
+\]
+Away from residue characteristics dividing $n$, a local $n$th power must have valuation divisible by $n$ and the remaining unit must reduce to an $n$th power. These conditions suffice by Hensel's lemma. Descent must constrain the same global $t$ at different places. Merely testing local existence cannot suffice. For $x^n+d y^n=1$, $d\in\Q^\times$, every completion has nonzero solutions by taking $y$ sufficiently small and solving near $x=1$ by the implicit function theorem. This includes the untwisted equation. Moreover at a good prime of residue size $q$ with smooth diagonal reduction, the Hasse--Weil bound gives at least
+\[
+ q+1-(n-1)(n-2)\sqrt q-3n
+\]
+nontrivial residue points, after deleting at most $3n$ boundary points. A positive bound guarantees a smooth lift with all coordinates units in the affine chart. Even a zero count modulo a small prime would leave lifts reducing to the boundary to consider.
+
+For $2\le m\mid n$ put $a=n/m$. The morphism $F_n\to F_m$ given by coordinatewise $a$th powers preserves the open loci, so $\mathcal S_n(M)\subseteq\mathcal S_m(M)$. The inclusion can be strict by Corollary~\ref{cor:five} with $n=10$, $m=5$ and $E=\Q(\sqrt{-3})$. Above $(u,v)\in U_m(E)$ the candidate fields are precisely
+\[
+ E(\alpha,\beta),\qquad \alpha^a=u,\quad\beta^a=v.
+\]
+Take the inclusion-minimal members for minimal lifting fields, restricting to those inside $M$ if required. When $E$ contains all $a$th roots of unity there is only one field and Kummer theory gives its degree as $|\langle [u],[v]\rangle|$ in $E^\times/E^{\times a}$ \cite{Kum}. In general this formula applies after adjoining $\mu_a$. Determine which lifts descend and how often they require both branches of a given join.
+
+\subsection{Prescribing support and counting}
+On the fixed quartic, Aigner's constraint already prevents prescribing two quadratic minima. For $X^4+dY^4=Z^4$ the parameter is relevant only modulo rational fourth powers. A nontrivial point over $E$ is equivalent to $[d]=[1-x^4]$ in $E^\times/E^{\times4}$ for some $x\in E^\times$ with $x^4\ne1$. Thus simultaneous positive requirements become intersections of inverse images in $\Q^\times/\Q^{\times4}$, with excluded nodes imposing complements. Which patterns survive both requirements? If $d$ becomes a fourth power at a node, rescaling $Y$ restores the fixed quartic there. In particular at a quadratic node of this kind Aigner applies. Theorem~\ref{th:count} supplies families of positive examples for its specified parameters. In contrast the variable superelliptic models of Section~\ref{sec:inverse} control even the projective boundary. A diagonal quartic always has a rational boundary point.
+
+Use absolute multiplicative projective height $H$, and let $N(E;B)$ count $U_n(E)$ up to height $B$, finite by Northcott's theorem. If $w(E;B)$ counts those of exact field $E$, then
+\[
+ w(E;B)=\sum_{A\subseteq E}\mu(A,E)N(A;B).
+\]
+Here $\mu(A,A)=1$ and $\sum_{A\subseteq T\subseteq E}\mu(A,T)=0$ for $A\subsetneq E$. This is inversion of $N(E;B)=\sum_{A\subseteq E}w(A;B)$. The join formula \eqref{eq:delta} holds with the same cutoff. Find effective stabilization heights for $n\ge4$, where Faltings gives eventual constancy, and asymptotics on the cubic from the Mordell--Weil lattices. Parameter heights in Sections~\ref{sec:count}--\ref{sec:second} count a different quantity.
+
+\subsection{Two specific quartic problems}
+
+\begin{enumerate}
+\item \emph{Repeated fields.} Find two distinct primitive Pythagorean triples giving the same unordered squarefree parts, or prove that none exist. A tractable first case fixes one of the two square-factor triples and a permutation in \eqref{eq:rescale}. The bound in Theorem~\ref{th:count} allows rare repetitions.
+\item \emph{Beyond rational squares.} Determine whether there exist real biquadratic fields with $U_4(M)$ nonempty and no Galois-stable orbit of eight points as in Proposition~\ref{prop:orbit}. A related problem is to distinguish the fields where the eight points from a given triangle exhaust $U_4(M)$. An upper bound for the number of supporting fields ordered by discriminant would complement Corollary~\ref{cor:abundance}.
+\end{enumerate}
+
+\subsection{Conclusion}
+A support spectrum records where points first occur. The fields of individual points record how far descent actually goes. On the cubic, quadratic minima can coexist with points requiring the full biquadratic field. On the quintic every biquadratic point descends to a single quadratic field. The quartic admits two different infinite families with full biquadratic fields of definition. The density-one result concerns parameters in the triangle construction. A classification of all quartic points would require further input. For variable curves, the local argument gives explicit genus and multiplicity bounds, and Proposition~\ref{prop:local} specifies its limitation for several minima.
+
+\appendix
+\section{Reproducing the two quartic counts}\label{app:data}
+
+Table~\ref{tab:data} records a finite check of Theorems~\ref{th:count} and \ref{th:second} with $R=\Q$ and $d=1$. The first height is the hypotenuse $m^2+n^2$, the second is $u^2$. A parameter contributes one unordered triple of squarefree parts regardless of signs or exchange of the point coordinates. There is no repeated key in either range. The numerical agreement does not establish injectivity at arbitrary height.
+
+\begin{table}[htbp]
+\caption{Parameters and distinct fields from the two quartic constructions.}\label{tab:data}
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Rational coordinate squares}&\multicolumn{2}{c}{Sums and differences}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$B$ & Parameters & Fields & Parameters & Fields\\ \midrule
+$100$ & $16$ & $16$ & $11$ & $11$\\
+$1\,000$ & $158$ & $158$ & $94$ & $94$\\
+$10\,000$ & $1\,593$ & $1\,593$ & $928$ & $928$\\
+$100\,000$ & $15\,919$ & $15\,919$ & $9\,206$ & $9\,206$\\
+$1\,000\,000$ & $159\,139$ & $159\,139$ & $91\,924$ & $91\,924$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The following Python code uses integer arithmetic only. After treating a prime $p$, its exponent in each stored entry is zero or one. Composite loop indices therefore change no entry. Lemma~\ref{lem:recover} justifies using the sorted triple as a complete field identifier. For the second family the inequality $A>0$ expresses $u/v<\sqrt8-1$ exactly.
+
+\par\smallskip\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\begin{verbatim}
+from array import array
+from math import gcd, isqrt
+
+def count(B):
+    limit = 7*B
+    sf = array("L", range(limit + 1))
+    for p in range(2, isqrt(limit) + 1):
+        q = p*p
+        for j in range(q, limit + 1, q):
+            while sf[j] % q == 0:
+                sf[j] //= q
+    def key(a, b, c):
+        return tuple(sorted((sf[a], sf[b], sf[c])))
+
+    first, second = set(), set()
+    n1 = n2 = 0
+    for u in range(2, isqrt(B) + 1):
+        for v in range(1, u):
+            if (u-v) % 2 == 0 or gcd(u, v) != 1:
+                continue
+            if u*u + v*v <= B:
+                first.add(key(u*u-v*v, 2*u*v, u*u+v*v))
+                n1 += 1
+            A = 7*v*v - 2*u*v - u*u
+            if A > 0:
+                L = 7*u*u - 2*u*v - v*v
+                C = 6*u*v - u*u - v*v
+                assert A*A + 6*A*L + L*L == 8*C*C
+                second.add(key(A, L, C))
+                n2 += 1
+    assert first.isdisjoint(second)
+    return n1, len(first), n2, len(second)
+
+for j in range(2, 7):
+    print(10**j, count(10**j))
+\end{verbatim}
+\end{minipage}
+
+\renewcommand{\bibliofont}{\fontsize{8.5}{10}\selectfont}\begin{thebibliography}{99}
+\bibitem{Ai}
+A. Aigner, \emph{\"Uber die M\"oglichkeit von $x^4+y^4=z^4$ in quadratischen K\"orpern},
+Jahresber. Deutsch. Math.-Verein. \textbf{43} (1934), 226--228.
+
+\bibitem{At}
+J. Athipatla, \emph{The Fermat quartic $X^4+Y^4=2^m$ in quadratic number fields},
+Bull. Aust. Math. Soc. \textbf{113} (2026), 244--253.
+\doi{10.1017/S0004972725100397}.
+
+\bibitem{BL}
+Y. Bilu and F. Luca, \emph{Diversity in parametric families of number fields},
+2016. \arx{1607.00904}.
+
+\bibitem{Fa}
+G. Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent. Math. \textbf{73} (1983), 349--366.
+\doi{10.1007/BF01388432}. Erratum, \textbf{75} (1984), 381.
+\doi{10.1007/BF01388572}.
+
+\bibitem{GJ}
+E. Gonz\'alez-Jim\'enez, \emph{Quadratic points on the Fermat quartic over number fields},
+2026. \arx{2602.01398}.
+
+\bibitem{KJ}
+M. Khawaja and F. Jarvis, \emph{Fermat's Last Theorem over $\Q(\sqrt2,\sqrt3)$},
+Algebra Number Theory \textbf{19} (2025), 457--480.
+\doi{10.2140/ant.2025.19.457}. \arx{2210.03744}.
+
+\bibitem{Kr}
+A. Kraus, \emph{Quartic points on the Fermat quintic},
+2017. \arx{1706.03569}.
+
+\bibitem{LL}
+Q. Liu and D. Lorenzini, \emph{New points on curves},
+Acta Arith. \textbf{186} (2018), 101--141.
+\doi{10.4064/aa170322-23-8}. \arx{1711.03353}.
+
+\bibitem{Neu}
+J. Neukirch, \emph{Algebraic Number Theory}, Grundlehren der mathematischen Wissenschaften,
+vol.~322, Springer, Berlin, 1999. \doi{10.1007/978-3-662-03983-0}.
+
+\bibitem{Kum}
+K. S. Kedlaya, \emph{Notes on class field theory}, section on
+\href{https://kskedlaya.org/cft/sec_Kummer_theory.html}{Kummer theory}.
+
+\bibitem{PM}
+S. Pineda Montoya, \emph{Prescribed Rational Points and Weierstrass Loci on Curves of Fixed Genus}, preprint, \href{https://hexagonmath.org/pdf/2612.04107v1}{Hexagon 2612.04107v1}, Theorems E and F.
+
+\bibitem{ST}
+J. H. Silverman and J. T. Tate, \emph{Rational Points on Elliptic Curves},
+second edition, Undergraduate Texts in Mathematics, Springer, Cham, 2015.
+\doi{10.1007/978-3-319-18588-0}.
+
+\bibitem{TW}
+R. Taylor and A. Wiles, \emph{Ring-theoretic properties of certain Hecke algebras},
+Ann. of Math. (2) \textbf{141} (1995), 553--572. \doi{10.2307/2118560}.
+
+\bibitem{Wi}
+A. Wiles, \emph{Modular elliptic curves and Fermat's Last Theorem},
+Ann. of Math. (2) \textbf{141} (1995), 443--551. \doi{10.2307/2118559}.
+
+\bibitem{Comp}
+\emph{Specialization multiplicities on the lattice of number fields.
+Intersections, composita, and prime pairs with shared quadratic discriminants},
+unpublished companion manuscript, 2026, \S\S3--4.
+\end{thebibliography}
+\end{document}
